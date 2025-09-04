@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weekly Countdown</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+    #timer { font-size: 2em; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Countdown to Thursday 3:00 PM GMT</h1>
+  <div id="timer"></div>
+
+  <script>
+    function getNextThursday() {
+      let now = new Date();
+      let target = new Date(now);
+      target.setUTCHours(15, 0, 0, 0); // 15:00 GMT
+
+      // Thursday is day 4 (Sunday=0)
+      let day = target.getUTCDay();
+      let diff = (4 - day + 7) % 7;
+      if (diff === 0 && target <= now) diff = 7;
+      target.setUTCDate(target.getUTCDate() + diff);
+      return target;
+    }
+
+    function updateTimer() {
+      let target = getNextThursday();
+      let now = new Date();
+      let diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById("timer").innerHTML = "It's time!";
+        return;
+      }
+
+      let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      let hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      let minutes = Math.floor((diff / (1000 * 60)) % 60);
+      let seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("timer").innerHTML =
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+      setTimeout(updateTimer, 1000);
+    }
+
+    updateTimer();
+  </script>
+</body>
+</html>
